@@ -64,7 +64,7 @@ const SalesFlow = ({ start, end }: { start: any, end: any }) => {
   );
 };
 
-const GlobeParticles = () => {
+const GlobeParticles = ({ isMobile }: { isMobile: boolean }) => {
   const globeRef = useRef<THREE.Group>(null!);
   const [positions, setPositions] = useState<Float32Array | null>(null);
 
@@ -83,7 +83,7 @@ const GlobeParticles = () => {
       const mapData = ctx.getImageData(0, 0, 400, 200).data;
 
       const pts = [];
-      const particleCount = 15000;
+      const particleCount = isMobile ? 7000 : 15000;
       for (let i = 0; i < particleCount; i++) {
         const phi = Math.acos(-1 + (2 * i) / particleCount);
         const theta = Math.sqrt(particleCount * Math.PI) * phi;
@@ -159,6 +159,15 @@ const GlobeParticles = () => {
 };
 
 const ParticleGlobe: React.FC = () => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
   return (
     <div
       className="w-full h-full min-h-[500px] flex items-center justify-center bg-transparent"
@@ -168,19 +177,21 @@ const ParticleGlobe: React.FC = () => {
       }}
     >
       <Canvas
-        dpr={[1, 1.5]}
+        dpr={isMobile ? [1, 1] : [1, 1.5]}
         camera={{ position: [0, 0, 8], fov: 40 }}
-        gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+        gl={{ alpha: true, antialias: !isMobile, powerPreference: "high-performance" }}
       >
-        <GlobeParticles />
-        <EffectComposer enableNormalPass={false}>
-          <Bloom
-            intensity={2.8}
-            luminanceThreshold={0}
-            mipmapBlur
-            radius={0.8}
-          />
-        </EffectComposer>
+        <GlobeParticles isMobile={isMobile} />
+        {!isMobile && (
+          <EffectComposer enableNormalPass={false}>
+            <Bloom
+              intensity={2.8}
+              luminanceThreshold={0}
+              mipmapBlur
+              radius={0.8}
+            />
+          </EffectComposer>
+        )}
         <OrbitControls enableZoom={false} autoRotate={false} />
       </Canvas>
     </div>

@@ -80,4 +80,4 @@ const HowItWorks: React.FC = () => {
     );
 };
 
-export default HowItWorks;
+export default React.memo(HowItWorks);
