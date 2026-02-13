@@ -16,9 +16,9 @@ const Navbar: React.FC = () => {
 
         <div className="flex items-center gap-6">
           <a href="#" className="hidden sm:block text-gray-400 hover:text-white transition-colors text-sm font-medium">Login</a>
-          <button className="px-6 py-2 bg-white text-black rounded-full font-bold text-sm hover:bg-gray-200 transition-colors">
+          <a href="#planos" className="px-6 py-2 bg-white text-black rounded-full font-bold text-sm hover:bg-gray-200 transition-colors">
             Assinar agora
-          </button>
+          </a>
         </div>
       </nav>
     </div>

@@ -120,9 +120,9 @@ const App: React.FC = () => {
         <p className="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
           Conheça a <span className="text-red-vibrant font-semibold">Boltify IA</span> e crie negócios digitais completos com o poder da IA.
         </p>
-        <button className="px-8 py-4 bg-red-vibrant rounded-xl text-white font-bold text-lg hover:scale-105 transition-transform">
+        <a href="#planos" className="inline-block px-8 py-4 bg-red-vibrant rounded-xl text-white font-bold text-lg hover:scale-105 transition-transform">
           Assinar Agora
-        </button>
+        </a>
 
         {/* Dashboard Preview */}
         <div className="mt-20 px-4 md:px-0">
@@ -388,9 +388,9 @@ const App: React.FC = () => {
                 onda do <span className="text-red-vibrant">digital</span>
               </h2>
               <p className="text-gray-400 text-lg mb-10">Crie, lance e escale seu próprio SaaS com a Boltify IA.</p>
-              <button className="px-10 py-5 bg-red-vibrant rounded-2xl text-white font-black text-xl hover:scale-105 transition-transform">
+              <a href="#planos" className="inline-block px-10 py-5 bg-red-vibrant rounded-2xl text-white font-black text-xl hover:scale-105 transition-transform">
                 Assinar Agora
-              </button>
+              </a>
             </div>
             <div className="flex-1 flex justify-center">
               <div className="w-64 h-64 border-2 border-red-500/10 rounded-full flex items-center justify-center relative">
