@@ -69,4 +69,4 @@ const CountUpAnimation: React.FC<CountUpAnimationProps> = ({
     );
 };
 
-export default CountUpAnimation;
+export default React.memo(CountUpAnimation);
