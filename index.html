@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boltify - O Novo Padrão na Criação de SaaS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --wine-deep: #3a0000;
+      --wine-glow: #a80000;
+      --red-vibrant: #ff0000;
+      --black-pure: #000000;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(255, 0, 0, 0.2);
+      border-radius: 10px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 0, 0, 0.4);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #000000 0%, #200000 40%, #800000 85%, #ff0000 100%);
+      background-attachment: fixed;
+      color: #fff;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* Deep Wine & Black Gradient Background */
+    .bg-workspace {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 50%, var(--wine-deep) 0%, var(--black-pure) 80%);
+      z-index: -10;
+    }
+
+    /* Glowing Energy Particles (Embers) */
+    .particles-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -5;
+    }
+
+    .particle {
+      position: absolute;
+      background: var(--wine-glow);
+      border-radius: 50%;
+      opacity: 0;
+      filter: blur(1.5px);
+      box-shadow: 0 0 10px var(--wine-glow);
+      animation: drift 8s infinite linear;
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translateY(110vh) translateX(0) scale(0);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 0.6;
+      }
+
+      80% {
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: translateY(-10vh) translateX(20px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Sharp Red Lightning Bolts - More subtle Wine color */
+    .lightning-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -8;
+      opacity: 0.25;
+    }
+
+    .bolt {
+      position: absolute;
+      stroke: var(--wine-glow);
+      stroke-width: 1.5;
+      fill: none;
+      filter: drop-shadow(0 0 10px var(--wine-glow));
+      opacity: 0;
+    }
+
+    @keyframes flash-bolt {
+      0% {
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.8;
+        stroke-dashoffset: 0;
+      }
+
+      20% {
+        opacity: 0;
+      }
+
+      25% {
+        opacity: 0.6;
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+
+    /* Top Right Atmosphere Glow */
+    .top-glow {
+      position: fixed;
+      top: -100px;
+      right: -100px;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(168, 0, 0, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -9;
+      filter: blur(60px);
+    }
+
+    /* Center Deep Glow */
+    .center-glow {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 1200px;
+      height: 1200px;
+      background: radial-gradient(circle, rgba(58, 0, 0, 0.2) 0%, transparent 80%);
+      pointer-events: none;
+      z-index: -9;
+    }
+
+    /* Glassmorphism Styles */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    .glass-card-hover:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transform: translateY(-4px);
+      transition: all 0.3s ease;
+    }
+
+    .text-red-vibrant {
+      color: var(--red-vibrant);
+      text-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+    }
+
+    .bg-red-vibrant {
+      background-color: var(--red-vibrant);
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    .float-animation {
+      animation: float 4s ease-in-out infinite;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+        "react/": "https://esm.sh/react@^19.2.4/",
+        "react": "https://esm.sh/react@^19.2.4",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+      }
+    }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+  <div id="root"></div>
+  <div class="bg-workspace"></div>
+  <div class="top-glow"></div>
+  <div class="center-glow"></div>
+  <div class="particles-container" id="particle-container"></div>
+  <svg class="lightning-overlay" id="lightning-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+    <path id="bolt-path" class="bolt" d="" />
+  </svg>
+
+  <div id="root"></div>
+
+  <script>
+    // Energy Particles
+    const particleContainer = document.getElementById('particle-container');
+    const createParticle = () => {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 4 + 1;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (Math.random() * 4 + 4) + 's';
+      p.style.animationDelay = Math.random() * 5 + 's';
+      particleContainer.appendChild(p);
+    };
+    for (let i = 0; i < 30; i++) createParticle();
+
+    // Sharp Lightning Logic
+    const boltPath = document.getElementById('bolt-path');
+    function generateBolt() {
+      let x = Math.random() * 1000;
+      let y = 0;
+      let d = `M ${x} ${y}`;
+      for (let i = 0; i < 8; i++) {
+        x += (Math.random() - 0.5) * 200;
+        y += 125;
+        d += ` L ${x} ${y}`;
+      }
+      boltPath.setAttribute('d', d);
+      boltPath.style.animation = 'none';
+      void boltPath.offsetWidth;
+      boltPath.style.animation = 'flash-bolt 0.4s ease-out forwards';
+    }
+
+    function scheduleLightning() {
+      const delay = Math.random() * 4000 + 2000;
+      setTimeout(() => {
+        generateBolt();
+        scheduleLightning();
+      }, delay);
+    }
+    scheduleLightning();
+  </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>
